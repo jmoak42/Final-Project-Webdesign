@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en" >
+
+<head>
+  
+  <meta charset="UTF-8">
+  
+  
+  
+
+  <title>Untitled</title>
+
+    <link rel="canonical" href="https://codepen.io/Jonathan-Moakler-the-builder/pen/RNVdNow">
+  
+  
+  
+  
+<style>
+/* reset defaults */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* colors used across the site, stored as variables so they are easy to change */
+:root {
+  --walnut: #3b2416;   /* dark wood brown */
+  --oak: #c8955a;      /* light wood tan */
+  --cream: #f6efe6;    /* soft off-white text */
+}
+
+body {
+  font-family: Georgia, "Times New Roman", serif;
+  background-color: var(--walnut);
+  color: var(--cream);
+}
+
+/* ---------- navigation bar ---------- */
+.navbar {
+  & {
+    /* put the brand name on the left and links on the right */
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px 30px;
+    padding: 18px 60px;
+    background-color: var(--walnut);
+    /* thin wood-colored line under the bar */
+    border-bottom: 4px solid var(--oak);
+  }
+
+  .brand {
+    color: var(--cream);
+    font-size: 160%;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-decoration: none;
+  }
+
+  nav a {
+    /* space the three links apart */
+    margin-left: 28px;
+    color: var(--cream);
+    font-family: sans-serif;
+    font-size: 105%;
+    text-decoration: none;
+    /* invisible underline so the active one doesn't jump */
+    border-bottom: 2px solid transparent;
+    padding-bottom: 4px;
+  }
+
+  /* underline a link when hovered, or when it is the current page */
+  nav a:hover,
+  nav a.active {
+    color: var(--oak);
+    border-bottom-color: var(--oak);
+  }
+}
+
+/* we will be using nested CSS to make it more moduler */
+.slideshow {
+  /* & refer to itself */
+  & {
+    /* set the whole slideshow as a block */
+    display: block;
+    /* 100% wide and 840px high */
+    width: 100%;
+    height: 840px;
+    /* make slideshow the coordinate origin for absolutely positioned children */
+    position: relative;
+
+    /* hide anything beyond the border */
+    overflow: hidden;
+  }
+
+  /* use nested CSS to select children HTML tags */
+  input {
+    /* hide radio buttons; labels will check/uncheck them */
+    display: none;
+  }
+
+  input + .slide {
+    /* hide all slides by default */
+    display: none;
+    /* each slide fills the slideshow */
+    width: 100%;
+    height: 100%;
+
+    /* hide anything beyond the border */
+    overflow: hidden;
+  }
+
+  input:checked + .slide {
+    /* only show the slide whose radio button is checked */
+    display: block;
+  }
+
+  .control {
+    /* & refer to itself */
+    & {
+      /* place controls on top of slides near the bottom */
+      position: absolute;
+      bottom: 140px;
+      left: 60px;
+      /* keep controls above the slides */
+      z-index: 100;
+    }
+
+    /* nested CSS can be applied repeated like HTML */
+    label {
+      /* make 3 labels look like 3 square buttons 16px by 16px */
+      /* click those 3 buttons to switch slide */
+      display: inline-block;
+      width: 16px;
+      height: 16px;
+      margin-right: 16px;
+      cursor: pointer;
+
+      /* make button lightgrey even it has no text content */
+      background-color: lightgrey;
+    }
+  }
+
+  /* color the square of the slide that is showing (~ selects later siblings) */
+  #s1:checked ~ .control label[for="s1"],
+  #s2:checked ~ .control label[for="s2"],
+  #s3:checked ~ .control label[for="s3"] {
+    background-color: var(--oak);
+  }
+
+  .slide {
+    /* & refer to itself */
+    & {
+      /* wood-tone background shows if an image can't load */
+      background: linear-gradient(135deg, #8a5a33, #3b2416);
+      position: relative;
+    }
+
+    /* dark shade over the left side so white text is easy to read */
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(30, 18, 10, 0.75), rgba(30, 18, 10, 0) 65%);
+    }
+
+    /* nested CSS can be applied repeated like HTML */
+
+    /* set video and img inside of slideshow to be 100% high & width of its parent and hide anything outside of its border */
+    video, img {
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+      /* fill the box without stretching the photo */
+      object-fit: cover;
+      display: block;
+    }
+
+    span {
+      /* title is 360px wide */
+      width: 360px;
+      /* place title 440px from bottom and 60px from left */
+      position: absolute;
+      bottom: 440px;
+      left: 60px;
+      /* keep text above the dark shade */
+      z-index: 10;
+
+      /* set text color and font size */
+      color: white;
+      font-size: 280%;
+      line-height: 1.1;
+    }
+
+    /* make the link as a square box */
+    a {
+      display: block;
+      /* 124px wide and high */
+      width: 124px;
+      height: 124px;
+      padding: 14px;
+      border: 5px solid white;
+      /* place link 220px from bottom and 60px from left */
+      position: absolute;
+      bottom: 220px;
+      left: 60px;
+      z-index: 10;
+
+      /* set font and text style */
+      color: white;
+      font-family: sans-serif;
+      font-size: 120%;
+      text-decoration: none;
+    }
+
+    /* fill the box with wood color when hovered */
+    a:hover {
+      background-color: var(--oak);
+      border-color: var(--oak);
+    }
+  }
+}
+
+/* ---------- footer ---------- */
+.footer {
+  padding: 24px 60px;
+  border-top: 4px solid var(--oak);
+  font-family: sans-serif;
+  font-size: 90%;
+}
+
+/* ---------- contact page ---------- */
+
+/* title banner under the navigation bar */
+.page-title {
+  & {
+    padding: 70px 60px 50px;
+    /* wood-tone gradient like the slideshow fallback */
+    background: linear-gradient(135deg, #8a5a33, var(--walnut));
+  }
+
+  h1 {
+    font-size: 300%;
+    margin-bottom: 14px;
+  }
+
+  p {
+    max-width: 620px;
+    font-family: sans-serif;
+    font-size: 110%;
+    line-height: 1.6;
+  }
+}
+
+/* two columns side by side, each taking an equal share */
+.contact {
+  & {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 40px;
+    padding: 60px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  h2 {
+    color: var(--oak);
+    font-size: 130%;
+    margin-bottom: 8px;
+  }
+}
+
+.contact-info {
+  /* stack the cards with space between them */
+  & {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .info-card {
+    padding: 22px 24px;
+    /* slightly lighter brown box with a wood-colored edge on the left */
+    background-color: rgba(255, 255, 255, 0.06);
+    border-left: 5px solid var(--oak);
+    font-family: sans-serif;
+    line-height: 1.6;
+  }
+
+  /* hours list: day on the left, time on the right */
+  .hours {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 6px 20px;
+  }
+
+  .hours dd {
+    text-align: right;
+  }
+
+  .mock-note {
+    font-family: sans-serif;
+    font-size: 85%;
+    opacity: 0.7;
+  }
+}
+
+.contact-form {
+  & {
+    display: flex;
+    flex-direction: column;
+    padding: 32px;
+    background-color: var(--cream);
+    color: var(--walnut);
+  }
+
+  h2 {
+    font-size: 180%;
+    margin-bottom: 18px;
+  }
+
+  label {
+    font-family: sans-serif;
+    font-weight: bold;
+    margin: 14px 0 6px;
+  }
+
+  input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    font-family: sans-serif;
+    font-size: 16px;
+    border: 2px solid #d8c6b2;
+    background-color: white;
+    color: var(--walnut);
+  }
+
+  /* outline the box you are typing in */
+  input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--oak);
+  }
+
+  textarea {
+    resize: vertical;
+  }
+
+  /* square button styled like the slideshow links */
+  button {
+    margin-top: 24px;
+    padding: 16px;
+    background-color: var(--walnut);
+    color: white;
+    border: 5px solid var(--walnut);
+    font-family: sans-serif;
+    font-size: 110%;
+    cursor: pointer;
+  }
+
+  button:hover {
+    background-color: var(--oak);
+    border-color: var(--oak);
+  }
+}
+
+/* ---------- products and services page ---------- */
+
+/* three cards side by side; they wrap onto new rows on narrow screens */
+.services {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+  padding: 60px;
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+.service-card {
+  & {
+    background-color: var(--cream);
+    color: var(--walnut);
+    display: flex;
+    flex-direction: column;
+    /* wood-colored line along the bottom of each card */
+    border-bottom: 6px solid var(--oak);
+  }
+
+  img {
+    width: 100%;
+    height: 260px;
+    /* crop the photo to fill the box without stretching */
+    object-fit: cover;
+    display: block;
+    /* wood-tone background shows if an image can't load */
+    background: linear-gradient(135deg, #8a5a33, var(--walnut));
+  }
+
+  .service-text {
+    padding: 26px;
+  }
+
+  h2 {
+    font-size: 160%;
+    margin-bottom: 10px;
+  }
+
+  p {
+    font-family: sans-serif;
+    line-height: 1.6;
+    margin-bottom: 14px;
+  }
+
+  ul {
+    font-family: sans-serif;
+    /* swap the default dots for small wood-colored squares */
+    list-style: none;
+  }
+
+  li {
+    padding: 4px 0 4px 22px;
+    position: relative;
+  }
+
+  li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 11px;
+    width: 10px;
+    height: 10px;
+    background-color: var(--oak);
+  }
+}
+
+/* how we work section */
+.process {
+  & {
+    padding: 50px 60px 70px;
+    max-width: 1240px;
+    margin: 0 auto;
+  }
+
+  h2 {
+    font-size: 220%;
+    margin-bottom: 30px;
+  }
+
+  ol {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 30px;
+    list-style: none;
+    /* counter lets CSS number the steps 1, 2, 3, 4 */
+    counter-reset: step;
+  }
+
+  li {
+    counter-increment: step;
+    border-top: 4px solid var(--oak);
+    padding-top: 18px;
+  }
+
+  /* big number above each step */
+  li::before {
+    content: counter(step);
+    display: block;
+    font-size: 260%;
+    color: var(--oak);
+    line-height: 1;
+    margin-bottom: 10px;
+  }
+
+  h3 {
+    font-size: 140%;
+    margin-bottom: 8px;
+  }
+
+  p {
+    font-family: sans-serif;
+    line-height: 1.6;
+  }
+}
+
+/* call to action band */
+.cta-band {
+  & {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 50px 60px;
+    background-color: var(--oak);
+    color: var(--walnut);
+  }
+
+  h2 {
+    font-size: 220%;
+  }
+
+  /* square-edged button like the slideshow links */
+  a {
+    padding: 18px 28px;
+    border: 5px solid var(--walnut);
+    color: var(--walnut);
+    font-family: sans-serif;
+    font-size: 110%;
+    font-weight: bold;
+    text-decoration: none;
+  }
+
+  a:hover {
+    background-color: var(--walnut);
+    color: var(--cream);
+  }
+}
+
+/* ---------- smaller screens ---------- */
+@media (max-width: 600px) {
+  .navbar {
+    padding: 14px 20px;
+  }
+  .navbar nav a {
+    margin-left: 0;
+    margin-right: 18px;
+  }
+  .slideshow {
+    height: 600px;
+  }
+  .slideshow .slide span {
+    left: 20px;
+    bottom: 340px;
+    width: 280px;
+    font-size: 220%;
+  }
+  .slideshow .slide a,
+  .slideshow .control {
+    left: 20px;
+  }
+  .slideshow .slide a {
+    bottom: 170px;
+  }
+  .slideshow .control {
+    bottom: 100px;
+  }
+  /* contact page: stack the two columns */
+  .page-title {
+    padding: 44px 20px 34px;
+  }
+  .page-title h1 {
+    font-size: 230%;
+  }
+  .contact {
+    grid-template-columns: 1fr;
+    padding: 30px 20px;
+  }
+  .contact-form {
+    padding: 22px;
+  }
+  /* products page: less side padding */
+  .services {
+    padding: 30px 20px;
+    grid-template-columns: 1fr;
+  }
+  .process,
+  .cta-band {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+  .process h2,
+  .cta-band h2 {
+    font-size: 180%;
+  }
+}
+
+/* medium screens: stack contact columns a bit earlier */
+@media (max-width: 860px) {
+  .contact {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+
+  
+  
+  
+</head>
+
+<body>
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Products and Services | Moakler Woodworking</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- navigation bar at the top of every page -->
+  <header class="navbar">
+    <a class="brand" href="index.html">Moakler Woodworking</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="contact.html">Contact</a>
+      <a class="active" href="products.html">Product/Service</a>
+    </nav>
+  </header>
+
+  <!-- page title banner (same style as the contact page) -->
+  <section class="page-title">
+    <h1>Products &amp; Services</h1>
+    <p>Every piece is designed, built and finished by hand in our workshop, then installed by the same people who made it.</p>
+  </section>
+
+  <!-- three service cards, each with a photo on top -->
+  <main class="services">
+
+    <article class="service-card">
+      <img src="https://irp.cdn-website.com/36c942d8/dms3rep/multi/opt/100_0299-1920w.JPG" alt="custom wood cabinetry project" />
+      <div class="service-text">
+        <h2>Custom Cabinetry</h2>
+        <p>Kitchen, laundry and mudroom cabinets built to fit your space exactly, in solid hardwoods like oak, maple, cherry and walnut.</p>
+        <ul>
+          <li>Made-to-measure boxes and doors</li>
+          <li>Soft-close hinges and drawers</li>
+          <li>Painted or stained finishes</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="service-card">
+      <img src="https://irp.cdn-website.com/36c942d8/dms3rep/multi/opt/IMG_1194-1920w.JPG" alt="wood bathroom vanity project" />
+      <div class="service-text">
+        <h2>Bathroom Vanities</h2>
+        <p>Single and double vanities, linen towers and medicine cabinets, sealed to stand up to steam and daily use.</p>
+        <ul>
+          <li>Moisture-resistant finishes</li>
+          <li>Sized around your sink and plumbing</li>
+          <li>Matching mirrors and trim</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="service-card">
+      <img src="https://irp.cdn-website.com/36c942d8/dms3rep/multi/opt/IMG_1817-1920w.JPG" alt="custom wood furniture and built-ins project" />
+      <div class="service-text">
+        <h2>Furniture &amp; Built-ins</h2>
+        <p>Tables, bookshelves, window seats and entertainment walls, designed with you to suit the room and how you live in it.</p>
+        <ul>
+          <li>One-of-a-kind pieces</li>
+          <li>Built-in shelving and storage</li>
+          <li>Restoration and refinishing</li>
+        </ul>
+      </div>
+    </article>
+
+  </main>
+
+  <!-- how we work: four numbered steps -->
+  <section class="process">
+    <h2>How We Work</h2>
+    <ol>
+      <li>
+        <h3>Consult</h3>
+        <p>We visit, measure the space and talk through your ideas and budget.</p>
+      </li>
+      <li>
+        <h3>Design</h3>
+        <p>You get drawings and a fixed quote, and we adjust until it's right.</p>
+      </li>
+      <li>
+        <h3>Build</h3>
+        <p>Your piece is cut, joined and finished by hand in our workshop.</p>
+      </li>
+      <li>
+        <h3>Install</h3>
+        <p>We deliver, install and clean up, then walk you through care.</p>
+      </li>
+    </ol>
+  </section>
+
+  <!-- call to action that leads to the contact page -->
+  <section class="cta-band">
+    <h2>Have a project in mind?</h2>
+    <a href="contact.html">Request a free quote</a>
+  </section>
+
+  <!-- simple footer -->
+  <footer class="footer">
+    <p>&copy; 2026 Moakler Woodworking &middot; Custom furniture, cabinetry and bathrooms</p>
+  </footer>
+
+</body>
+</html>
+  
+  
+  
+</body>
+
+</html>
