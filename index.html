@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en" >
+
+<head>
+  
+  <meta charset="UTF-8">
+  
+  
+  
+
+  <title>Untitled</title>
+
+    <link rel="canonical" href="https://codepen.io/Jonathan-Moakler-the-builder/pen/xbdBbOQ">
+  
+  
+  
+  
+<style>
+/* reset defaults */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* colors used across the site, stored as variables so they are easy to change */
+:root {
+  --walnut: #3b2416;   /* dark wood brown */
+  --oak: #c8955a;      /* light wood tan */
+  --cream: #f6efe6;    /* soft off-white text */
+}
+
+body {
+  font-family: Georgia, "Times New Roman", serif;
+  background-color: var(--walnut);
+  color: var(--cream);
+}
+
+/* ---------- navigation bar ---------- */
+.navbar {
+  & {
+    /* put the brand name on the left and links on the right */
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px 30px;
+    padding: 18px 60px;
+    background-color: var(--walnut);
+    /* thin wood-colored line under the bar */
+    border-bottom: 4px solid var(--oak);
+  }
+
+  .brand {
+    color: var(--cream);
+    font-size: 160%;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-decoration: none;
+  }
+
+  nav a {
+    /* space the three links apart */
+    margin-left: 28px;
+    color: var(--cream);
+    font-family: sans-serif;
+    font-size: 105%;
+    text-decoration: none;
+    /* invisible underline so the active one doesn't jump */
+    border-bottom: 2px solid transparent;
+    padding-bottom: 4px;
+  }
+
+  /* underline a link when hovered, or when it is the current page */
+  nav a:hover,
+  nav a.active {
+    color: var(--oak);
+    border-bottom-color: var(--oak);
+  }
+}
+
+/* we will be using nested CSS to make it more moduler */
+.slideshow {
+  /* & refer to itself */
+  & {
+    /* set the whole slideshow as a block */
+    display: block;
+    /* 100% wide and 840px high */
+    width: 100%;
+    height: 840px;
+    /* make slideshow the coordinate origin for absolutely positioned children */
+    position: relative;
+
+    /* hide anything beyond the border */
+    overflow: hidden;
+  }
+
+  /* use nested CSS to select children HTML tags */
+  input {
+    /* hide radio buttons; labels will check/uncheck them */
+    display: none;
+  }
+
+  input + .slide {
+    /* hide all slides by default */
+    display: none;
+    /* each slide fills the slideshow */
+    width: 100%;
+    height: 100%;
+
+    /* hide anything beyond the border */
+    overflow: hidden;
+  }
+
+  input:checked + .slide {
+    /* only show the slide whose radio button is checked */
+    display: block;
+  }
+
+  .control {
+    /* & refer to itself */
+    & {
+      /* place controls on top of slides near the bottom */
+      position: absolute;
+      bottom: 140px;
+      left: 60px;
+      /* keep controls above the slides */
+      z-index: 100;
+    }
+
+    /* nested CSS can be applied repeated like HTML */
+    label {
+      /* make 3 labels look like 3 square buttons 16px by 16px */
+      /* click those 3 buttons to switch slide */
+      display: inline-block;
+      width: 16px;
+      height: 16px;
+      margin-right: 16px;
+      cursor: pointer;
+
+      /* make button lightgrey even it has no text content */
+      background-color: lightgrey;
+    }
+  }
+
+  /* color the square of the slide that is showing (~ selects later siblings) */
+  #s1:checked ~ .control label[for="s1"],
+  #s2:checked ~ .control label[for="s2"],
+  #s3:checked ~ .control label[for="s3"] {
+    background-color: var(--oak);
+  }
+
+  .slide {
+    /* & refer to itself */
+    & {
+      /* wood-tone background shows if an image can't load */
+      background: linear-gradient(135deg, #8a5a33, #3b2416);
+      position: relative;
+    }
+
+    /* dark shade over the left side so white text is easy to read */
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(30, 18, 10, 0.75), rgba(30, 18, 10, 0) 65%);
+    }
+
+    /* nested CSS can be applied repeated like HTML */
+
+    /* set video and img inside of slideshow to be 100% high & width of its parent and hide anything outside of its border */
+    video, img {
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+      /* fill the box without stretching the photo */
+      object-fit: cover;
+      display: block;
+    }
+
+    span {
+      /* title is 360px wide */
+      width: 360px;
+      /* place title 440px from bottom and 60px from left */
+      position: absolute;
+      bottom: 440px;
+      left: 60px;
+      /* keep text above the dark shade */
+      z-index: 10;
+
+      /* set text color and font size */
+      color: white;
+      font-size: 280%;
+      line-height: 1.1;
+    }
+
+    /* make the link as a square box */
+    a {
+      display: block;
+      /* 124px wide and high */
+      width: 124px;
+      height: 124px;
+      padding: 14px;
+      border: 5px solid white;
+      /* place link 220px from bottom and 60px from left */
+      position: absolute;
+      bottom: 220px;
+      left: 60px;
+      z-index: 10;
+
+      /* set font and text style */
+      color: white;
+      font-family: sans-serif;
+      font-size: 120%;
+      text-decoration: none;
+    }
+
+    /* fill the box with wood color when hovered */
+    a:hover {
+      background-color: var(--oak);
+      border-color: var(--oak);
+    }
+  }
+}
+
+/* ---------- footer ---------- */
+.footer {
+  padding: 24px 60px;
+  border-top: 4px solid var(--oak);
+  font-family: sans-serif;
+  font-size: 90%;
+}
+
+/* ---------- smaller screens ---------- */
+@media (max-width: 600px) {
+  .navbar {
+    padding: 14px 20px;
+  }
+  .navbar nav a {
+    margin-left: 0;
+    margin-right: 18px;
+  }
+  .slideshow {
+    height: 600px;
+  }
+  .slideshow .slide span {
+    left: 20px;
+    bottom: 340px;
+    width: 280px;
+    font-size: 220%;
+  }
+  .slideshow .slide a,
+  .slideshow .control {
+    left: 20px;
+  }
+  .slideshow .slide a {
+    bottom: 170px;
+  }
+  .slideshow .control {
+    bottom: 100px;
+  }
+}
+</style>
+
+  
+  
+  
+</head>
+
+<body>
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Moakler Woodworking</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- navigation bar at the top of every page -->
+  <header class="navbar">
+    <a class="brand" href="index.html">Moakler Woodworking</a>
+    <nav>
+      <a class="active" href="index.html">Home</a>
+      <a href="contact.html">Contact</a>
+      <a href="products.html">Product/Service</a>
+    </nav>
+  </header>
+
+  <div class="slideshow">
+    <!-- slide one, we add radio button and label in front of each slide to hide and show slide one at a time -->
+    <input type="radio" checked id="s1" name="slide" />
+    <div class="slide">
+      <span>Handcrafted Bathrooms</span>
+      <a href="products.html">See our work</a>
+      <img src="https://irp.cdn-website.com/36c942d8/dms3rep/multi/opt/bathroom-3-1920w.jpg" alt="custom wood bathroom vanity" />
+    </div>
+
+    <!-- slide #2 -->
+    <input type="radio" id="s2" name="slide" />
+    <div class="slide">
+      <span>Custom Cabinetry</span>
+      <a href="products.html">Explore our services</a>
+      <img src="https://i.pinimg.com/736x/5a/70/77/5a7077156f51ef023215c0bb489da4a9.jpg" alt="custom wood cabinetry" />
+    </div>
+
+    <!-- slide #3 -->
+    <input type="radio" id="s3" name="slide" />
+    <div class="slide">
+      <span>Built to Last</span>
+      <a href="contact.html">Get a free quote</a>
+      <img src="https://irp.cdn-website.com/36c942d8/dms3rep/multi/opt/Bathrooms-1-1920w.jpg" alt="finished bathroom with wood details" />
+    </div>
+
+    <!-- use bundled label as control to switch slide -->
+    <div class="control">
+      <label for="s1"></label>
+      <label for="s2"></label>
+      <label for="s3"></label>
+    </div>
+  </div>
+
+  <!-- simple footer -->
+  <footer class="footer">
+    <p>&copy; 2026 Moakler Woodworking &middot; Custom furniture, cabinetry and bathrooms</p>
+  </footer>
+
+</body>
+</html>
+  
+  
+  
+</body>
+
+</html>
